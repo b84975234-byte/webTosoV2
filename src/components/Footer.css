@@ -1,0 +1,132 @@
+.footer-section {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 50%, #4338ca 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 20px;
+}
+
+.footer-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+.footer-logo {
+    font-size: 120px;
+    font-weight: 900;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    margin: 0;
+    letter-spacing: 8px;
+    text-shadow:
+        0 0 20px rgba(99, 102, 241, 0.8),
+        0 0 40px rgba(99, 102, 241, 0.6),
+        0 0 60px rgba(99, 102, 241, 0.4),
+        0 10px 30px rgba(0, 0, 0, 0.5);
+    perspective: 1000px;
+    transform-style: preserve-3d;
+}
+
+.footer-logo .char {
+    display: inline-block;
+    transform-origin: center center;
+    transition: all 0.3s ease;
+}
+
+.footer-logo .char:hover {
+    color: #6366f1;
+    transform: scale(1.2) translateY(-10px);
+    text-shadow:
+        0 0 30px rgba(99, 102, 241, 1),
+        0 0 60px rgba(99, 102, 241, 0.8),
+        0 0 90px rgba(99, 102, 241, 0.6);
+}
+
+.footer-tagline {
+    margin-top: 40px;
+    font-family: 'Inter', sans-serif;
+}
+
+.footer-tagline p {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 10px 0;
+}
+
+.footer-year {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 20px;
+}
+
+/* Animated particles */
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(99, 102, 241, 0.6);
+    border-radius: 50%;
+    animation: particleFloat linear infinite;
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.8);
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100vh) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .footer-logo {
+        font-size: 72px;
+        letter-spacing: 4px;
+    }
+
+    .footer-tagline p {
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-logo {
+        font-size: 48px;
+        letter-spacing: 2px;
+    }
+
+    .footer-tagline p {
+        font-size: 12px;
+    }
+}

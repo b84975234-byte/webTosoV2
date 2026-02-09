@@ -1,0 +1,247 @@
+.horizontal-scroll-wrapper {
+  position: relative;
+  width: 100%;
+  background: #000;
+  overflow: visible;
+}
+
+.scroll-indicator {
+  position: fixed;
+  top: 50%;
+  left: 50px;
+  transform: translateY(-50%);
+  z-index: 100;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 2px;
+  animation: indicatorPulse 2s ease-in-out infinite;
+  text-transform: uppercase;
+}
+
+@keyframes indicatorPulse {
+
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.horizontal-scroll-container {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  width: fit-content;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.scroll-section {
+  min-width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 40px;
+  transition: background-color 0.5s ease;
+}
+
+.section-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 40px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-number {
+  font-size: 180px;
+  font-weight: 900;
+  opacity: 0.08;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Poppins', sans-serif;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.section-title {
+  font-size: 72px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: #fff;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  z-index: 3;
+  animation: titleFadeIn 1s ease-out;
+}
+
+.section-subtitle {
+  font-size: 24px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 3;
+  animation: subtitleFadeIn 1.2s ease-out;
+}
+
+@keyframes titleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes subtitleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.motion-path-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.8;
+  z-index: 2;
+}
+
+.motion-circle {
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
+  transition: all 0.3s ease;
+  pointer-events: all;
+  cursor: grab;
+}
+
+.motion-circle:hover {
+  filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.9));
+  transform: scale(1.2);
+}
+
+.motion-circle.dragging {
+  cursor: grabbing;
+  filter: drop-shadow(0 0 30px rgba(255, 255, 255, 1));
+  transform: scale(1.4);
+}
+
+.deco-circle-1,
+.deco-circle-2 {
+  opacity: 0.3;
+  filter: blur(1px);
+}
+
+.deco-polygon {
+  opacity: 0.4;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3));
+}
+
+
+.motion-path-svg path {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: drawPath 3s ease-out forwards;
+}
+
+@keyframes drawPath {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.scroll-section::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+}
+
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 42px;
+  }
+
+  .section-subtitle {
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+
+  .section-number {
+    font-size: 120px;
+  }
+
+  .motion-path-svg {
+    opacity: 0.5;
+  }
+
+  .scroll-indicator {
+    left: 20px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 32px;
+  }
+
+  .section-subtitle {
+    font-size: 14px;
+  }
+
+  .section-number {
+    font-size: 80px;
+  }
+}

@@ -1,0 +1,174 @@
+.sword-fight-section {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 50%, #a855f7 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.fight-svg {
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+}
+
+.fight-label {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 20;
+    animation: labelPulse 2s ease-in-out infinite;
+}
+
+.fight-label h2 {
+    font-size: 64px;
+    font-weight: 900;
+    color: #FBBF24;
+    text-shadow:
+        0 0 20px rgba(251, 191, 36, 0.8),
+        0 0 40px rgba(251, 191, 36, 0.6),
+        0 5px 10px rgba(0, 0, 0, 0.5);
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 8px;
+}
+
+.fight-label p {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 10px;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+@keyframes labelPulse {
+
+    0%,
+    100% {
+        opacity: 0.8;
+        transform: translateX(-50%) scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.05);
+    }
+}
+
+.sword-arm-1 {
+    transform-origin: 300px 380px;
+}
+
+/* Winner Text */
+.winner-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+    animation: winnerAppear 1s ease-out;
+}
+
+.winner-text h1 {
+    font-size: 120px;
+    font-weight: 900;
+    color: #FBBF24;
+    text-shadow:
+        0 0 20px rgba(251, 191, 36, 0.8),
+        0 0 40px rgba(251, 191, 36, 0.6),
+        0 0 60px rgba(251, 191, 36, 0.4),
+        0 5px 10px rgba(0, 0, 0, 0.5);
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 10px;
+    animation: winnerPulse 2s ease-in-out infinite;
+}
+
+.winner-name {
+    font-size: 36px;
+    font-weight: 600;
+    color: #60A5FA;
+    text-shadow:
+        0 0 10px rgba(96, 165, 250, 0.8),
+        0 2px 5px rgba(0, 0, 0, 0.5);
+    margin-top: 20px;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+@keyframes winnerAppear {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes winnerPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        text-shadow:
+            0 0 20px rgba(251, 191, 36, 0.8),
+            0 0 40px rgba(251, 191, 36, 0.6),
+            0 0 60px rgba(251, 191, 36, 0.4),
+            0 5px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    50% {
+        transform: scale(1.05);
+        text-shadow:
+            0 0 30px rgba(251, 191, 36, 1),
+            0 0 60px rgba(251, 191, 36, 0.8),
+            0 0 90px rgba(251, 191, 36, 0.6),
+            0 5px 15px rgba(0, 0, 0, 0.7);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .winner-text h1 {
+        font-size: 72px;
+        letter-spacing: 6px;
+    }
+
+    .winner-name {
+        font-size: 24px;
+        letter-spacing: 2px;
+    }
+
+    .fight-svg {
+        max-width: 100%;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .winner-text h1 {
+        font-size: 48px;
+        letter-spacing: 4px;
+    }
+
+    .winner-name {
+        font-size: 18px;
+        letter-spacing: 2px;
+    }
+}
